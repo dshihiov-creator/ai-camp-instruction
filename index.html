@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Установка Claude и Codex — памятка</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #d97757;
+    --accent-soft: #fdf3ee;
+    --border: #e8e6e1;
+    --code-bg: #f4f2ed;
+    --warning-bg: #fff8e6;
+    --warning-border: #e8c97a;
+    --tip-bg: #eef7ef;
+    --tip-border: #a8d4ac;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0;
+  }
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-bottom: 40px;
+  }
+  .toc-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+  }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc a:hover { color: var(--accent); }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.01em;
+  }
+  h2 .badge {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .section-intro {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 24px;
+  }
+  ol {
+    padding-left: 22px;
+    margin: 0;
+  }
+  ol li {
+    margin-bottom: 14px;
+    padding-left: 4px;
+  }
+  ol li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  ul.sub {
+    list-style: disc;
+    padding-left: 22px;
+    margin: 8px 0 0;
+  }
+  ul.sub li {
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  a:hover {
+    border-bottom-color: var(--accent);
+  }
+  code, kbd {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  kbd {
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  strong { font-weight: 600; }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 15px;
+    border-left: 3px solid;
+  }
+  .callout-warning {
+    background: var(--warning-bg);
+    border-color: var(--warning-border);
+  }
+  .callout-tip {
+    background: var(--tip-bg);
+    border-color: var(--tip-border);
+  }
+  .callout-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .intro-block {
+    background: var(--accent-soft);
+    border: 1px solid #f0d6c3;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+  }
+  .intro-block p {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .intro-block p:last-child {
+    margin-bottom: 0;
+  }
+  .links-section {
+    background: var(--accent-soft);
+    border: 1px solid #f0d6c3;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-top: 36px;
+  }
+  .links-section h2 {
+    margin-bottom: 18px;
+  }
+  .links-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .links-section li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(217, 119, 87, 0.15);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .links-section li:last-child { border-bottom: none; }
+  .links-section .label {
+    font-weight: 600;
+    min-width: 220px;
+  }
+  .video-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 24px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: none;
+    text-decoration: none;
+  }
+  .video-wrap:hover { border: none; }
+  .video-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .video-wrap:hover img { transform: scale(1.02); }
+  .video-wrap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(220, 30, 30, 0.92);
+    border-radius: 50%;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    transition: background 0.2s, transform 0.2s;
+    transform-origin: center;
+  }
+  .video-wrap::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-40%, -50%);
+    border-style: solid;
+    border-width: 14px 0 14px 22px;
+    border-color: transparent transparent transparent #fff;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .video-wrap:hover::after {
+    background: rgba(255, 0, 0, 1);
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  .video-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 10px;
+  }
+  .video-link {
+    font-size: 14px;
+    margin: -12px 0 24px;
+    word-break: break-all;
+    color: var(--muted);
+  }
+  .video-link strong {
+    color: var(--text);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 48px;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 24px 16px 48px; }
+    section.card { padding: 24px 22px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 20px; }
+    .toc ul { grid-template-columns: 1fr; }
+    .links-section .label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Установка Claude и Codex</h1>
+</header>
+
+<section class="intro-block">
+  <p>Это короткая инструкция — поможет установить приложения нейросетей <strong>Claude</strong> и <strong>Codex</strong> к себе на компьютер.</p>
+  <p>Если при установке возникнут вопросы — задавайте их в общем чате.</p>
+  <p>Также на <strong>AiCamp</strong> будет команда технической поддержки, которая поможет настроить всё на месте, если возникнут какие-то технические сложности.</p>
+</section>
+
+<nav class="toc">
+  <p class="toc-title">Содержание</p>
+  <ul>
+    <li><a href="#mac-claude">🍎 Установка Claude Desktop на macOS</a></li>
+    <li><a href="#mac-codex">🍎 Установка приложения Codex на macOS</a></li>
+    <li><a href="#win-claude">🪟 Установка Claude Desktop на Windows</a></li>
+    <li><a href="#win-codex">🪟 Установка приложения Codex на Windows</a></li>
+    <li><a href="#links">📎 Все ссылки</a></li>
+  </ul>
+</nav>
+
+<section class="card" id="mac-claude">
+  <h2>🍎 Установка Claude Desktop на macOS <span class="badge">~10 мин</span></h2>
+  <p class="section-intro">Установим приложение Claude и подключим вкладку <strong>Code</strong>.</p>
+  <p class="video-label">▶️ Видео-инструкция</p>
+  <a class="video-wrap" href="https://youtu.be/wjqR2bMd4wg" target="_blank" rel="noopener" title="Открыть видео на YouTube">
+    <img src="https://img.youtube.com/vi/wjqR2bMd4wg/maxresdefault.jpg" alt="Превью: Установка Claude на macOS">
+  </a>
+  <p class="video-link"><strong>Ссылка на видео:</strong> <a href="https://youtu.be/wjqR2bMd4wg">https://youtu.be/wjqR2bMd4wg</a></p>
+  <ol>
+    <li>Открываем <a href="https://claude.ai/download">claude.ai/download</a> и скачиваем приложение для Mac.</li>
+    <li>Запускаем установщик → перетягиваем Claude в папку <strong>Applications</strong> → открываем.</li>
+    <li>Логинимся (удобнее через Google).</li>
+    <li>В приложении переходим во вкладку <strong>Code</strong>.</li>
+    <li>Claude попросит установить <strong>Git</strong>. Нажимаем кнопку <strong>Download Git</strong> — откроется страница <a href="https://git-scm.com/download/mac">git-scm.com/download/mac</a>. Два варианта:
+      <ul class="sub">
+        <li><strong>Вариант A (через терминал):</strong> копируем команду установки Homebrew с <a href="https://brew.sh">brew.sh</a>, открываем <strong>Spotlight</strong> (значок лупы вверху справа) → пишем «Терминал» → вставляем команду → <kbd>Enter</kbd> → вводим пароль от Mac (он не отображается на экране — это нормально) → <kbd>Enter</kbd>.</li>
+        <li><strong>Вариант B (через сайт):</strong> скачать готовый дистрибутив Homebrew по прямой ссылке — <a href="https://github.com/Homebrew/brew/releases/download/5.1.11/Homebrew.pkg">Homebrew.pkg (5.1.11)</a> (<a href="https://github.com/Homebrew/brew/releases/download/5.1.11/Homebrew.pkg">https://github.com/Homebrew/brew/releases/download/5.1.11/Homebrew.pkg</a>) — и установить как обычное приложение (двойной клик по файлу).</li>
+      </ul>
+    </li>
+    <li>Дождаться, пока установится <strong>Xcode Command Line Tools</strong> (автоматически).</li>
+    <li>Возвращаемся в Claude → вкладка <strong>Code</strong> → пишем «Привет, всё работает?». На запросы доступа жмём <strong>Trust Workspace</strong> и <strong>Разрешить</strong>.</li>
+  </ol>
+
+  <div class="callout callout-tip">
+    <span class="callout-title">⚙️ Полезные настройки после установки</span>
+    Попросить Claude: <em>«установи Node.js»</em> — поставит сам.<br>
+    Settings → Claude Code → включить <strong>Bypass Permissions</strong> (Claude перестанет каждый раз спрашивать разрешения — удобнее для повседневной работы).
+  </div>
+</section>
+
+<section class="card" id="mac-codex">
+  <h2>🍎 Установка приложения Codex на macOS <span class="badge">~3 мин</span></h2>
+  <p class="section-intro">Если Claude уже установлен — Git тоже есть, и Codex встанет за минуту.</p>
+  <p class="video-label">▶️ Видео-инструкция</p>
+  <a class="video-wrap" href="https://youtu.be/0JxGrcDO0tc" target="_blank" rel="noopener" title="Открыть видео на YouTube">
+    <img src="https://img.youtube.com/vi/0JxGrcDO0tc/maxresdefault.jpg" alt="Превью: Установка Codex на macOS">
+  </a>
+  <p class="video-link"><strong>Ссылка на видео:</strong> <a href="https://youtu.be/0JxGrcDO0tc">https://youtu.be/0JxGrcDO0tc</a></p>
+
+  <div class="callout callout-tip">
+    <span class="callout-title">💡 Совет</span>
+    Сначала поставьте Claude (раздел выше) — Git уже будет в системе, и с Codex всё пройдёт без приключений.
+  </div>
+
+  <ol>
+    <li>Открываем <a href="https://chatgpt.com/codex">chatgpt.com/codex</a> (или <a href="https://openai.com">openai.com</a> → раздел Codex).</li>
+    <li>Скачиваем нужную версию:
+      <ul class="sub">
+        <li><strong>Apple Silicon</strong> — если у вас Mac с процессором M1/M2/M3/M4/M5 (большинство Mac'ов после 2021 года).</li>
+        <li><strong>Intel</strong> — для более старых Mac'ов (примерно до 2021 года).</li>
+      </ul>
+    </li>
+    <li>Открываем установщик → перетягиваем в <strong>Applications</strong> → запускаем.</li>
+    <li>Логинимся (через ChatGPT-аккаунт или Google).</li>
+    <li>Готово — Codex работает.</li>
+  </ol>
+</section>
+
+<section class="card" id="win-claude">
+  <h2>🪟 Установка Claude Desktop на Windows <span class="badge">~10 мин</span></h2>
+  <p class="section-intro">Установим Claude и Git. На одном шаге Git есть важная настройка — её легко пропустить.</p>
+  <p class="video-label">▶️ Видео-инструкция</p>
+  <a class="video-wrap" href="https://youtu.be/2FuqHsEWlHQ" target="_blank" rel="noopener" title="Открыть видео на YouTube">
+    <img src="https://img.youtube.com/vi/2FuqHsEWlHQ/maxresdefault.jpg" alt="Превью: Установка Claude на Windows">
+  </a>
+  <p class="video-link"><strong>Ссылка на видео:</strong> <a href="https://youtu.be/2FuqHsEWlHQ">https://youtu.be/2FuqHsEWlHQ</a></p>
+  <ol>
+    <li>Открываем <a href="https://claude.ai/download">claude.ai/download</a> и скачиваем установщик для Windows.</li>
+    <li>Запускаем <code>.exe</code> → проходим установку.</li>
+    <li>Открываем Claude. Если выскочила ошибка при первом запуске — жмём <strong>Refresh</strong> (это особенность Cloudflare).</li>
+    <li><strong>Allow</strong> на запрос доступа к сети → логинимся (удобнее через Google).</li>
+    <li>Переходим во вкладку <strong>Code</strong> — Claude попросит установить <strong>Git</strong>.</li>
+    <li>Скачиваем Git с <a href="https://git-scm.com/download/win">git-scm.com/download/win</a> — сайт сам предложит правильную версию под ваш процессор сверху страницы.</li>
+    <li>Запускаем установщик Git. <strong>На всех шагах жмём Next</strong>, кроме одного:
+      <div class="callout callout-warning">
+        <span class="callout-title">⚠️ Важно: шаг «Adjusting your PATH environment»</span>
+        Здесь по умолчанию выбран <strong>средний</strong> вариант — переключите на <strong>НИЖНИЙ</strong>. Без этого Claude не увидит Git.
+      </div>
+    </li>
+    <li>После установки Git — <strong>перезагружаем компьютер</strong>.</li>
+    <li>Открываем Claude → вкладка <strong>Code</strong> → создаём новую сессию → пишем «Привет, всё работает?». Должно ответить.</li>
+  </ol>
+</section>
+
+<section class="card" id="win-codex">
+  <h2>🪟 Установка приложения Codex на Windows <span class="badge">~10 мин</span></h2>
+  <p class="section-intro">Главная сложность — одна системная библиотека C++. Дальше всё просто.</p>
+  <p class="video-label">▶️ Видео-инструкция</p>
+  <a class="video-wrap" href="https://youtu.be/-vZboR7Chos" target="_blank" rel="noopener" title="Открыть видео на YouTube">
+    <img src="https://img.youtube.com/vi/-vZboR7Chos/maxresdefault.jpg" alt="Превью: Установка Codex на Windows">
+  </a>
+  <p class="video-link"><strong>Ссылка на видео:</strong> <a href="https://youtu.be/-vZboR7Chos">https://youtu.be/-vZboR7Chos</a></p>
+  <ol>
+    <li>Открываем <a href="https://chatgpt.com/codex">chatgpt.com/codex</a> и скачиваем Codex для Windows (предложит установку через <strong>Microsoft Store</strong> — это нормально, соглашаемся).</li>
+    <li>Запускаем приложение.</li>
+    <li>Если выскочила ошибка про отсутствующую библиотеку:
+      <ul class="sub">
+        <li>Нужна <strong>Visual C++ Redistributable</strong>. Скачать с официального сайта Microsoft: <a href="https://aka.ms/vc14/vc_redist.x64.exe">aka.ms/vc14/vc_redist.x64.exe</a> (версия <strong>x64</strong> — для большинства современных компьютеров).</li>
+        <li>Запускаем установщик → разрешаем установку.</li>
+        <li>В Codex жмём кнопку <strong>Resolve</strong> — ошибка уйдёт.</li>
+      </ul>
+    </li>
+    <li>Логинимся (через ChatGPT-аккаунт или Google).</li>
+    <li>Жмём <strong>Setup</strong> в Workspace — даём доступ к файловой системе.</li>
+    <li>Если на этом шаге что-то зависло или показалась ошибка — <strong>перезагружаем компьютер</strong>, запускаем Codex заново.</li>
+    <li>Заходим в настройки и выбираем режим <strong>Full Access</strong> — Codex перестанет постоянно спрашивать разрешения.</li>
+  </ol>
+
+  <div class="callout callout-warning">
+    <span class="callout-title">🔒 О безопасности</span>
+    Режимы <strong>Bypass Permissions</strong> (Claude) и <strong>Full Access</strong> (Codex) удобнее, но снимают часть проверок. Если вы не разработчик и не пишете специальное ПО — риск обычно приемлемый. Если работаете с чувствительными данными — оставьте подтверждения вручную.
+  </div>
+</section>
+
+<section class="card links-section" id="links">
+  <h2>📎 Все ссылки одним списком</h2>
+  <ul>
+    <li><span class="label">Claude Desktop</span><a href="https://claude.ai/download">claude.ai/download</a></li>
+    <li><span class="label">Codex</span><a href="https://chatgpt.com/codex">chatgpt.com/codex</a></li>
+    <li><span class="label">Git для Mac</span><a href="https://git-scm.com/download/mac">git-scm.com/download/mac</a></li>
+    <li><span class="label">Git для Windows</span><a href="https://git-scm.com/download/win">git-scm.com/download/win</a></li>
+    <li><span class="label">Homebrew (для Mac)</span><a href="https://brew.sh">brew.sh</a></li>
+    <li><span class="label">Visual C++ (для Windows)</span><a href="https://aka.ms/vc14/vc_redist.x64.exe">aka.ms/vc14/vc_redist.x64.exe</a></li>
+  </ul>
+</section>
+
+<footer>
+  Памятка составлена на основе видео-инструкций · 2026
+</footer>
+
+</div>
+</body>
+</html>
